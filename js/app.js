@@ -3,10 +3,14 @@ document.addEventListener('DOMContentLoaded', function () {
   function $(id) { return document.getElementById(id); }
   function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
   function scene(id) {
-    document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+    // Toggle scene visibility and expose it to AT via aria-hidden
+    document.querySelectorAll('.scene').forEach(function (el) { el.classList.remove('active'); el.setAttribute('aria-hidden', 'true'); });
     const el = $(id);
-    if (el) el.classList.add('active');
+    if (el) { el.classList.add('active'); el.setAttribute('aria-hidden', 'false'); }
   }
+
+  // Ensure all buttons behave as explicit buttons (prevent accidental form submit behavior)
+  document.querySelectorAll('button').forEach(function (b) { if (!b.hasAttribute('type')) b.type = 'button'; });
 
   // Prelude fallback (inline onclick exists too)
   const openPreludeBtn = $('openPrelude');
@@ -19,12 +23,34 @@ document.addEventListener('DOMContentLoaded', function () {
   // Music selection
   var musicGain = null;
   var musicMode = 'piano';
-  document.querySelectorAll('.music-option').forEach(function (button) {
+  // Enhance music-option buttons: act as a radio group with keyboard navigation
+  var musicOptions = Array.prototype.slice.call(document.querySelectorAll('.music-option'));
+  musicOptions.forEach(function (button, idx) {
+    button.setAttribute('role', 'radio');
+    var selected = button.classList.contains('selected');
+    button.setAttribute('aria-checked', selected ? 'true' : 'false');
+    button.tabIndex = selected ? 0 : -1;
     button.addEventListener('click', function () {
       musicMode = button.dataset.music || 'piano';
-      document.querySelectorAll('.music-option').forEach(function (item) {
-        item.classList.toggle('selected', item === button);
+      musicOptions.forEach(function (item) {
+        var isSelected = item === button;
+        item.classList.toggle('selected', isSelected);
+        item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        item.tabIndex = isSelected ? 0 : -1;
       });
+    });
+    button.addEventListener('keydown', function (ev) {
+      var key = ev.key;
+      var currentIndex = musicOptions.indexOf(button);
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        ev.preventDefault();
+        var next = musicOptions[(currentIndex + 1) % musicOptions.length]; next.focus(); next.click();
+      } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        ev.preventDefault();
+        var prev = musicOptions[(currentIndex - 1 + musicOptions.length) % musicOptions.length]; prev.focus(); prev.click();
+      } else if (key === 'Home') { ev.preventDefault(); musicOptions[0].focus(); musicOptions[0].click(); }
+      else if (key === 'End') { ev.preventDefault(); musicOptions[musicOptions.length - 1].focus(); musicOptions[musicOptions.length - 1].click(); }
+      else if (key === ' ' || key === 'Enter') { ev.preventDefault(); button.click(); }
     });
   });
 
@@ -321,8 +347,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var photoImg = $('memoryPhoto'), placeholder = $('photoPlaceholder');
     if (photoImg && placeholder) {
       loadFirstExisting(photoImg, 'assets/photos/memory-' + (index + 1), PHOTO_EXTS,
-        function () { photoImg.hidden = false; placeholder.classList.add('has-photo'); },
-        function () { photoImg.hidden = true; placeholder.classList.remove('has-photo'); }
+        function () { photoImg.hidden = false; try { photoImg.alt = 'Memory photo for memory ' + (index + 1); } catch(e){} placeholder.classList.add('has-photo'); },
+        function () { photoImg.hidden = true; try { photoImg.alt = ''; } catch(e){} placeholder.classList.remove('has-photo'); }
       );
     }
 
@@ -361,7 +387,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setTimeout(function () {
       var f = $('flash'); if (f) f.classList.add('flash');
-      var modal = $('memoryModal'); if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
+      var modal = $('memoryModal');
+      if (modal) {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        modal.setAttribute('aria-modal', 'true');
+      }
+      // move focus to the modal close control for keyboard users
+      setTimeout(function () { var closeBtn = $('closeMemory'); if (closeBtn) closeBtn.focus(); }, 260);
     }, 760);
     setTimeout(function () { var f = $('flash'); if (f) f.classList.remove('flash'); }, 1320);
   }
@@ -381,7 +414,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (placeholder) placeholder.classList.remove('has-photo');
     var sideL = $('memorySideGifLeft'); if (sideL) { sideL.style.opacity = 0; setTimeout(function () { sideL.src = ''; }, 300); }
     var sideR = $('memorySideGifRight'); if (sideR) { sideR.style.opacity = 0; setTimeout(function () { sideR.src = ''; }, 300); }
-    var modal = $('memoryModal'); if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    var modal = $('memoryModal'); if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); modal.setAttribute('aria-modal', 'false'); }
+    // return focus to the originating star button
+    try { if (star && typeof star.focus === 'function') star.focus(); } catch (e) {}
     current = null;
     if (opened === memories.length) { setTimeout(function () { var hc = $('heartConstellation'); if (hc) hc.classList.add('show'); var cl = $('continueLetter'); if (cl) cl.classList.add('show'); }, 850); }
   }
@@ -491,5 +526,8 @@ document.addEventListener('DOMContentLoaded', function () {
     vbtn.addEventListener('click', function(){ if(!video) return; if(video.paused){ video.play().then(updateVideoButton).catch(updateVideoButton); } else { video.pause(); updateVideoButton(); } });
     if(video){ video.addEventListener('play', updateVideoButton); video.addEventListener('pause', updateVideoButton); video.addEventListener('loadeddata', updateVideoButton); }
   })();
+
+  // Close memory modal with Escape key for keyboard users
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { var modal = $('memoryModal'); if (modal && modal.classList.contains('open')) { closeMemory(); } } });
 
 });
