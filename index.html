@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080a24">
+  <title>Under The Same Sky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/refinements.css">
+  <style>
+  /* HBD GIF styling */
+  .birthday-scene .hbd-gif{margin-top:1.2rem;max-width:720px;width:72%;height:auto;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:block;margin-left:auto;margin-right:auto}
+  @media(min-width:900px){.birthday-scene .hbd-gif{width:520px}}
+  </style>
+</head>
+<body>
+  <section class="prelude" id="prelude" aria-label="A little romantic introduction">
+    <div class="prelude-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
+    <div class="prelude-inner"><div class="speech-bubble">Psst…<br><strong>I made this for you.</strong><span>♡</span></div><img src="assets/stargirl-couple.png" alt="A sweet illustrated couple sharing a kiss beneath a pink umbrella"><p>A tiny love letter, before the stars come out.</p><button class="button" id="openPrelude" onclick="document.getElementById('prelude').classList.add('out')">Come closer <b>♥</b></button></div>
+  </section>
+  <section class="welcome" id="welcome">
+    <div class="welcome-glow"></div><div class="glass-card">
+      <p class="kicker">for my favourite person</p><h1>Hello Beautiful <span>♥</span></h1>
+      <h2>I made something special for you.</h2><div class="card-line"></div>
+      <p>Before you continue…<br><br>Find a quiet place.<br>Wear your earphones 🎧<br><br>And enjoy this little surprise.</p>
+      <div class="music-picker" aria-label="Choose background music"><span>Choose the atmosphere</span><div><button class="music-option selected" data-music="piano">Moonlit piano</button><button class="music-option" data-music="song">Our song</button><button class="music-option" data-music="song2">Another song</button></div></div>
+      <button class="button" id="begin">Open My Surprise <b>✦</b></button>
+    </div>
+  </section>
+
+  <main class="stage" id="stage" aria-live="polite">
+    <div class="sky"></div><div class="mist"></div><div class="stars" id="stars"></div><div class="moon" id="moon"><i></i><i></i></div><div class="shooting-star" id="shootingStar"></div><div class="shooting-star shooting-star-2" id="shootingStar2"></div>
+    <div class="grain"></div>
+
+    <section class="scene story-scene" id="storyScene"><p id="storyText"></p></section>
+    <section class="scene birthday-scene" id="birthdayScene">
+      <p class="kicker">a little celebration for you</p>
+      <div class="bday-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>♥</i><i>✧</i><i>✦</i></div>
+      <h1>Happy Birthday<br><em>My Stargurl</em></h1>
+      <!-- HBD GIF - place your file in assets/gifs and name it HBD.gif or update the src -->
+      <img src="assets/gifs/HBD.gif" alt="Happy Birthday GIF" class="hbd-gif" loading="lazy">
+      <span>♡</span>
+    </section>
+
+    <section class="scene memories-scene" id="memoriesScene">
+      <div class="memory-intro" id="memoryIntro"><p class="kicker">the constellations remember</p><h2>Every star you're about to touch<br>holds a piece of our story.</h2><p class="subtle">Follow the light.</p></div>
+      <div class="memory-stars" id="memoryStars"></div><svg class="constellation-lines" id="constellation" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
+      <div class="heart-constellation" id="heartConstellation">♥</div>
+      <button class="quiet-button continue-button" id="continueLetter">Read my letter <span>→</span></button>
+    </section>
+
+    <section class="scene letter-scene" id="letterScene"><article class="paper"><div class="paper-corner"></div><p class="letter-body" id="letterBody"></p><span class="cursor" id="cursor">|</span></article><button class="quiet-button letter-next" id="letterNext">Make a wish <span>→</span></button></section>
+
+    <section class="scene cake-scene" id="cakeScene"><p class="kicker">for the loveliest soul</p><h2 id="wishTitle">Make a wish…</h2><p class="subtle" id="wishHint">Tap each candle to blow it out.</p>
+      <div class="cake" id="cake" aria-label="Birthday cake">
+        <span class="flames" id="flames">
+          <button class="candle" type="button" data-i="0" aria-label="Blow out candle 1"><i class="flame"></i></button>
+          <button class="candle" type="button" data-i="1" aria-label="Blow out candle 2"><i class="flame"></i></button>
+          <button class="candle" type="button" data-i="2" aria-label="Blow out candle 3"><i class="flame"></i></button>
+          <button class="candle" type="button" data-i="3" aria-label="Blow out candle 4"><i class="flame"></i></button>
+          <button class="candle" type="button" data-i="4" aria-label="Blow out candle 5"><i class="flame"></i></button>
+        </span>
+        <svg class="blow-bear" id="blowBear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="26" cy="30" r="13" fill="#c98a5b"/><circle cx="74" cy="30" r="13" fill="#c98a5b"/><circle cx="26" cy="30" r="6.5" fill="#e7b98c"/><circle cx="74" cy="30" r="6.5" fill="#e7b98c"/>
+          <circle cx="50" cy="56" r="35" fill="#c98a5b"/><ellipse cx="50" cy="63" rx="16" ry="12" fill="#f0d3ae"/>
+          <circle cx="40" cy="50" r="4" fill="#3a2a20"/><circle cx="60" cy="50" r="4" fill="#3a2a20"/>
+          <ellipse class="bear-mouth" cx="50" cy="65" rx="6" ry="7" fill="#3a2a20"/>
+          <ellipse cx="31" cy="68" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/><ellipse cx="69" cy="68" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/>
+          <g class="blow-puffs"><circle cx="86" cy="60" r="4"/><circle cx="94" cy="55" r="3"/><circle cx="101" cy="62" r="2.4"/></g>
+        </svg>
+        <span class="icing"></span><span class="sprinkles" aria-hidden="true"></span><span class="cake-topper" aria-hidden="true">♥</span><span class="cake-top"></span><span class="cake-base"></span><span class="cake-plate" aria-hidden="true"></span>
+      </div>
+      <p class="birthday-wish" id="birthdayWish">Happy Birthday, my Stargurl. May this year love you as softly as you deserve. ♥</p><button class="quiet-button last-button" id="lastSurprise">One Last Surprise <span>♥</span></button></section>
+
+    <section class="scene video-scene" id="videoScene"><div class="video-frame"><div class="video-placeholder" id="videoPlaceholder"><span>▶</span><p>Your special video goes here</p><small>Add a file at <code>assets/video/your-video.mp4</code> to make this the climax.</small></div><video id="video" controls playsinline hidden><source src="assets/video/your-video.mp4" type="video/mp4"></video>
+      <button id="videoPlayPause" class="video-play" aria-pressed="false" hidden>Play</button>
+    </div><button class="quiet-button" id="finish">When you're ready <span>→</span></button></section>
+
+    <section class="scene ending-scene" id="endingScene"><p id="endingLine">No matter where life takes us…</p><p class="ending-line two" id="endingLineTwo">you'll always be my favourite star.</p><div class="forever" id="forever">Forever Yours,<br><span>Piyush ♥</span></div></section>
+    <div class="flash" id="flash"></div><div class="confetti" id="confetti"></div>
+  </main>
+
+  <div class="memory-modal" id="memoryModal" aria-hidden="true">
+    <div class="memory-companion left" aria-hidden="true">
+      <svg class="character" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="30" r="13" fill="#c98a5b"/><circle cx="74" cy="30" r="13" fill="#c98a5b"/><circle cx="26" cy="30" r="6.5" fill="#e7b98c"/><circle cx="74" cy="30" r="6.5" fill="#e7b98c"/><circle cx="50" cy="56" r="35" fill="#c98a5b"/><ellipse cx="50" cy="63" rx="16" ry="12" fill="#f0d3ae"/><circle cx="40" cy="52" r="4" fill="#3a2a20"/><circle cx="60" cy="52" r="4" fill="#3a2a20"/><circle cx="50" cy="63" r="3" fill="#3a2a20"/><ellipse cx="31" cy="68" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/><ellipse cx="69" cy="68" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/></svg>
+      <img id="memorySideGifLeft" class="memory-side-gif" src="" alt="" aria-hidden="true">
+    </div>
+    <div class="memory-card"><button class="close" id="closeMemory" aria-label="Back to stars">×</button>
+      <div class="photo-placeholder" id="photoPlaceholder"><span>✦</span><small>your photo here</small>
+        <img id="memoryPhoto" class="memory-photo" alt="" hidden>
+        <div class="frame-kiss" aria-hidden="true">
+          <svg class="character mini lean-left" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="30" r="13" fill="#c98a5b"/><circle cx="74" cy="30" r="13" fill="#c98a5b"/><circle cx="26" cy="30" r="6.5" fill="#e7b98c"/><circle cx="74" cy="30" r="6.5" fill="#e7b98c"/><circle cx="50" cy="56" r="35" fill="#c98a5b"/><ellipse cx="50" cy="63" rx="16" ry="12" fill="#f0d3ae"/><circle cx="43" cy="52" r="3.5" fill="#3a2a20"/><path d="M55 50q6 2 6 5" stroke="#3a2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="63" r="3" fill="#3a2a20"/><ellipse cx="31" cy="68" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/></svg>
+          <svg class="character mini lean-right" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="33" cy="16" rx="8.5" ry="23" fill="#faf6ef"/><ellipse cx="67" cy="16" rx="8.5" ry="23" fill="#faf6ef"/><ellipse cx="33" cy="18" rx="4" ry="16" fill="#f3b8c4"/><ellipse cx="67" cy="18" rx="4" ry="16" fill="#f3b8c4"/><circle cx="50" cy="58" r="35" fill="#faf6ef"/><path d="M45 53q-6 2 -6 5" stroke="#3a2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="57" cy="55" r="3.5" fill="#3a2a20"/><ellipse cx="50" cy="66" rx="4.5" ry="3.2" fill="#e79db0"/><ellipse cx="68" cy="70" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/></svg>
+          <span class="kiss-heart">♥</span>
+        </div>
+          <!-- small memory GIF that appears at the photo corner; file names gif1.gif..gif5.gif expected in assets/gifs -->
+          <img id="memoryGif" class="memory-gif" src="" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="kicker" id="memoryNumber"></p><h3 id="memoryTitle"></h3><p id="memoryCaption"></p><button class="quiet-button" id="backToStars">Back to the stars <span>✦</span></button></div>
+    <div class="memory-companion right" aria-hidden="true">
+      <svg class="character" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="33" cy="16" rx="8.5" ry="23" fill="#faf6ef"/><ellipse cx="67" cy="16" rx="8.5" ry="23" fill="#faf6ef"/><ellipse cx="33" cy="18" rx="4" ry="16" fill="#f3b8c4"/><ellipse cx="67" cy="18" rx="4" ry="16" fill="#f3b8c4"/><circle cx="50" cy="58" r="35" fill="#faf6ef"/><circle cx="40" cy="55" r="4" fill="#3a2a20"/><circle cx="60" cy="55" r="4" fill="#3a2a20"/><ellipse cx="50" cy="66" rx="4.5" ry="3.2" fill="#e79db0"/><ellipse cx="32" cy="70" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/><ellipse cx="68" cy="70" rx="5.5" ry="3.5" fill="#f2a7b0" opacity=".65"/></svg>
+      <img id="memorySideGifRight" class="memory-side-gif" src="" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <audio id="pianoAudio" loop preload="auto"><source src="assets/music/Dhun.mp3" type="audio/mpeg"></audio>
+  <audio id="songAudio" loop preload="auto"><source src="assets/music/Haaray.mp3" type="audio/mpeg"></audio>
+  <!-- Updated third track to match uploaded file 'saveme.mp3' -->
+  <audio id="song2Audio" loop preload="auto"><source src="assets/music/saveme.mp3" type="audio/mpeg"></audio>
+  <audio id="finaleAudio" preload="none"><source src="assets/music/finale-song.mp3" type="audio/mpeg"></audio>
+  <!-- Audio controls: play/pause + volume -->
+  <div id="audioControls" aria-label="Audio controls">
+    <button id="audioPlayPause" class="audio-btn" aria-pressed="false">Play</button>
+    <label for="audioVolume" class="visually-hidden">Volume</label>
+    <input id="audioVolume" type="range" min="0" max="100" value="60">
+    <span id="audioTrackLabel" class="audio-label">Moonlit piano</span>
+  </div>
+  <script>
+    // Simple JS error banner to help debugging — silent by default, add ?debug to the URL to see it.
+    window.addEventListener('error', function (ev) {
+      if (!/[?&]debug\b/.test(location.search)) { console.error(ev.error || ev.message || ev); return; }
+      try {
+        var existing = document.getElementById('jsErrorBanner');
+        if (!existing) {
+          var b = document.createElement('div');
+          b.id = 'jsErrorBanner';
+          b.style.position = 'fixed';
+          b.style.left = '12px';
+          b.style.right = '12px';
+          b.style.top = '12px';
+          b.style.zIndex = 99999;
+          b.style.padding = '10px 14px';
+          b.style.background = 'rgba(255,80,90,0.95)';
+          b.style.color = 'white';
+          b.style.borderRadius = '8px';
+          b.style.boxShadow = '0 6px 30px rgba(0,0,0,.35)';
+          b.style.font = '14px/1.3 DM Sans, system-ui, sans-serif';
+          document.body.appendChild(b);
+          existing = b;
+        }
+        existing.textContent = 'JavaScript error: ' + (ev && ev.message ? ev.message : String(ev));
+        console.error(ev.error || ev.message || ev);
+      } catch (e) { console.error(e); }
+    });
+  </script>
+  <script src="js/app.js"></script>
+</body></html>
